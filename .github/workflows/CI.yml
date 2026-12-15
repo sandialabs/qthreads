@@ -793,7 +793,7 @@ jobs:
     - name: install deps
       run: |
         brew install coreutils # coreutils is to get gtimeout for CI and is not universally required by qthreads.
-        brew install gcc
+        brew install gcc@16
     - run: |
         brew install hwloc
         hwloc-ls --version
@@ -804,7 +804,8 @@ jobs:
         export LDFLAGS="-L$(brew --prefix)/lib $LDFLAGS"
         for compiler in gcc clang
         do
-            if [ "$compiler" = "gcc" ]; then export CC=gcc && export CXX=g++; fi
+            # Explicitly version with gcc because otherwise we still pick up the appleclang alias.
+            if [ "$compiler" = "gcc" ]; then export CC=gcc-16 && export CXX=g++-16; fi
             if [ "$compiler" = "clang" ]; then export CC=clang && export CXX=clang++; fi
             for build_type in Release Debug
             do
